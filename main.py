@@ -1,16 +1,25 @@
-"""3 A.M. cat text, filed under cat law."""
+"""A 3 A.M. text from the cat, filed under cat law."""
+
 from pathlib import Path
 
-TEXT = 'urgent: my bowl is 94% full, which in cat law is empty. also i sat on your face twice and you did nothing.'
-assert len(TEXT) <= 120
+MESSAGE = (
+    "urgent: my bowl is 94% full, which in cat law is empty. "
+    "also i sat on your face twice and you did nothing."
+)
 
-def send():
-    box = Path("/output")
+
+def deliver(message):
+    assert "\n" not in message
+    assert 0 < len(message) <= 120, len(message)
+    inbox = Path("/output")
     try:
-        box.mkdir(parents=True, exist_ok=True)
+        inbox.mkdir(parents=True, exist_ok=True)
     except OSError:
-        box = Path("output"); box.mkdir(exist_ok=True)
-    (box/"entry.txt").write_text(TEXT+"\n", encoding="utf-8")
+        inbox = Path("output")
+        inbox.mkdir(exist_ok=True)
+    (inbox / "entry.txt").write_text(message + "\n", encoding="utf-8")
+    return inbox / "entry.txt"
+
 
 if __name__ == "__main__":
-    send(); print(TEXT)
+    print("cat text sent:", deliver(MESSAGE), len(MESSAGE), "chars")
